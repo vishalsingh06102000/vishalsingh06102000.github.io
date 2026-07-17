@@ -1,0 +1,29 @@
+{
+  "files": {
+    "main.css": "/static/css/main.bf5ecfa6.css",
+    "main.js": "/static/js/main.8decc4b0.js",
+    "static/media/Minebg.png": "/static/media/Minebg.af25e23345f6b1a488e0.png",
+    "static/media/Project6.png": "/static/media/Project6.bb8d2d539d3ee4f12ea6.png",
+    "static/media/Project5.png": "/static/media/Project5.c425120ad0d71131d81b.png",
+    "static/media/Project10.png": "/static/media/Project10.d8e156a35c3885ea3f51.png",
+    "static/media/Project2.png": "/static/media/Project2.69442dca628c171d1380.png",
+    "static/media/ProjectElev8.png": "/static/media/ProjectElev8.080db2ab948a1e6221f0.png",
+    "static/media/ProjectStartupGoa.png": "/static/media/ProjectStartupGoa.fed61246d9df575af465.png",
+    "static/media/Project11.png": "/static/media/Project11.c20059b4af76e3498860.png",
+    "static/media/Project3.png": "/static/media/Project3.75e94f8cf84e79407399.png",
+    "static/media/Project1.png": "/static/media/Project1.fdfe1c06e8de4b6bc65f.png",
+    "static/media/ProjectRentGoa.png": "/static/media/ProjectRentGoa.c89f32ea8ea2012548ac.png",
+    "static/media/Project7.png": "/static/media/Project7.cd204e56043f9438bf42.png",
+    "static/media/Project12.png": "/static/media/Project12.a9f58e440022fffca2b4.png",
+    "static/media/Project4.png": "/static/media/Project4.292732584660346408d4.png",
+    "static/media/Project8.png": "/static/media/Project8.65eabfbc48c208dce652.png",
+    "static/media/Project9.png": "/static/media/Project9.961e049825056364d40b.png",
+    "index.html": "/index.html",
+    "main.bf5ecfa6.css.map": "/static/css/main.bf5ecfa6.css.map",
+    "main.8decc4b0.js.map": "/static/js/main.8decc4b0.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.bf5ecfa6.css",
+    "static/js/main.8decc4b0.js"
+  ]
+}

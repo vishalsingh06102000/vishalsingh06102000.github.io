@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Vishal Singh — Full Stack Developer · Resume</title>
+<style>
+  :root {
+    --ink: #0f172a; --muted: #475569; --dim: #64748b;
+    --brand: #4f46e5; --accent: #0891b2; --line: #e2e8f0; --bg: #f8fafc;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Inter', -apple-system, 'Segoe UI', sans-serif;
+    color: var(--ink); background: var(--bg); line-height: 1.5; font-size: 13.5px;
+  }
+  .page { max-width: 850px; margin: 24px auto; background: #fff; padding: 44px 48px;
+    box-shadow: 0 10px 40px rgba(15,23,42,.08); border-radius: 12px; }
+  h1 { font-size: 27px; letter-spacing: -0.02em; }
+  .role { color: var(--brand); font-weight: 600; font-size: 15px; margin-top: 2px; }
+  .contact { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 10px;
+    font-size: 12.5px; color: var(--muted); }
+  .contact a { color: var(--brand); text-decoration: none; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .12em; color: var(--brand);
+    border-bottom: 2px solid var(--line); padding-bottom: 5px; margin: 22px 0 12px; }
+  .summary { color: var(--muted); }
+  .job { margin-bottom: 14px; }
+  .job-head { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; }
+  .job-head strong { font-size: 14.5px; }
+  .job-head .co { color: var(--accent); font-weight: 600; }
+  .date { color: var(--dim); font-size: 12px; white-space: nowrap; }
+  ul { padding-left: 18px; color: var(--muted); margin-top: 4px; }
+  li { margin-bottom: 3px; }
+  .proj { margin-bottom: 12px; }
+  .proj strong { font-size: 13.5px; }
+  .proj a { color: var(--brand); text-decoration: none; font-size: 12px; }
+  .tech { color: var(--dim); font-size: 12px; margin-top: 2px; }
+  .skills { display: grid; grid-template-columns: 150px 1fr; gap: 6px 14px; }
+  .skills dt { font-weight: 600; font-size: 12.5px; }
+  .skills dd { color: var(--muted); font-size: 12.5px; }
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 0 32px; }
+  .print-bar { max-width: 850px; margin: 16px auto 0; display: flex; justify-content: flex-end; }
+  .print-bar button { font: 600 13px 'Inter', sans-serif; color: #fff; background: var(--brand);
+    border: 0; padding: 10px 22px; border-radius: 99px; cursor: pointer; }
+  @media print {
+    body { background: #fff; font-size: 12.5px; }
+    .page { margin: 0; padding: 24px 30px; box-shadow: none; border-radius: 0; max-width: none; }
+    .print-bar { display: none; }
+    h2 { margin: 14px 0 8px; }
+  }
+</style>
+</head>
+<body>
+  <div class="print-bar"><button onclick="window.print()">Download as PDF</button></div>
+  <div class="page">
+    <header>
+      <h1>Vishal Singh</h1>
+      <div class="role">Full Stack Developer</div>
+      <div class="contact">
+        <span>vishalpratap906@gmail.com</span>
+        <span>+91 79835 66675</span>
+        <a href="https://github.com/Vishalsingh061">github.com/Vishalsingh061</a>
+        <a href="https://www.linkedin.com/in/vishal-singh-3a7399221/">linkedin.com/in/vishal-singh</a>
+      </div>
+    </header>
+
+    <h2>Summary</h2>
+    <p class="summary">
+      Full Stack Developer with 3+ years of experience and 20+ shipped projects — including three
+      production platforms handled completely solo (architecture → code → infrastructure → deployment).
+      Frontends in Next.js, React and SvelteKit; APIs in Node.js/Fastify/Express; data in PostgreSQL,
+      Prisma, Redis and MongoDB; infrastructure on AWS, Cloudflare and self-managed VPS. Currently
+      building Agentic AI skills and SEO/AEO/GEO engineering at CometChat.
+    </p>
+
+    <h2>Experience</h2>
+    <div class="job">
+      <div class="job-head"><span><strong>Full Stack Developer</strong> · <span class="co">CometChat</span></span><span class="date">May 2026 — Present</span></div>
+      <ul>
+        <li>Build and maintain the SvelteKit marketing/web platform, including interactive product tooling.</li>
+        <li>Develop Agentic AI skills (Claude/MCP) automating SEO workflows: backlink prospecting, content-decay detection, keyword-to-brief pipelines, schema generation.</li>
+        <li>Drive SEO/AEO/GEO engineering — structured data, Core Web Vitals, AI-search visibility.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><span><strong>Full Stack Developer</strong> · <span class="co">Sofueled Media Pvt Ltd</span></span><span class="date">Jan 2026 — Apr 2026</span></div>
+      <ul>
+        <li>Solely built two production platforms end-to-end: Startup Goa (startup ecosystem) and RentGoa/Reale (rental marketplace).</li>
+        <li>Designed Fastify + Prisma/PostgreSQL backends, Redis + BullMQ worker queues, Cloudflare R2 media pipeline, Razorpay billing, OTP auth, and admin dashboards.</li>
+        <li>Owned VPS deployments: Nginx, PM2, standalone Next.js output, deploy/rollback scripts.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><span><strong>React.js Developer</strong> · <span class="co">Softwiz Infotech Pvt Ltd</span></span><span class="date">Nov 2025 — Jan 2026</span></div>
+      <ul>
+        <li>Handled the Elev8 Performance coaching platform completely — branded studios, workout program engine, session booking with Google Calendar sync, messaging, and payments.</li>
+      </ul>
+    </div>
+    <div class="job">
+      <div class="job-head"><span><strong>React.js Developer</strong> · <span class="co">Techgeering Solutions Pvt Ltd</span></span><span class="date">Apr 2023 — Nov 2025</span></div>
+      <ul>
+        <li>Delivered React/Redux product features and full MERN applications; REST API integration, responsive UI systems, and performance optimization.</li>
+      </ul>
+    </div>
+
+    <h2>Flagship Projects — handled completely</h2>
+    <div class="two-col">
+      <div>
+        <div class="proj">
+          <strong>Elev8 Performance</strong> · <a href="https://www.elev8performance.asia/">elev8performance.asia</a>
+          <div class="tech">Next.js · Node.js · PostgreSQL · Prisma · AWS</div>
+          <ul><li>All-in-one coaching SaaS: branded studios, programs, paid bookings, messaging, payments.</li></ul>
+        </div>
+        <div class="proj">
+          <strong>Startup Goa</strong> · <a href="https://startupgoa.com">startupgoa.com</a>
+          <div class="tech">Next.js 15 · React 19 · Fastify · PostgreSQL · Prisma · Tailwind 4</div>
+          <ul><li>Goa's startup ecosystem: listings, claims, events, providers, schemes, admin moderation.</li></ul>
+        </div>
+      </div>
+      <div>
+        <div class="proj">
+          <strong>RentGoa (Reale)</strong> · <a href="https://www.rentgoa.in">rentgoa.in</a>
+          <div class="tech">Next.js 14 · PostgreSQL · Redis · BullMQ · Cloudflare R2 · Razorpay</div>
+          <ul><li>Rental marketplace: verified listings, trust scoring, owner billing/boosts, leads, admin console.</li></ul>
+        </div>
+        <div class="proj">
+          <strong>More</strong>
+          <ul><li>17+ additional projects: MERN social apps, task managers, e-commerce, real-time chat.</li></ul>
+        </div>
+      </div>
+    </div>
+
+    <h2>Skills</h2>
+    <dl class="skills">
+      <dt>Frontend</dt><dd>Next.js (App Router), React.js, SvelteKit, TypeScript, Redux Toolkit, Tailwind CSS</dd>
+      <dt>Backend</dt><dd>Node.js, Fastify, Express.js, REST APIs, JWT/OTP auth, BullMQ workers</dd>
+      <dt>Databases</dt><dd>PostgreSQL, Prisma ORM, MongoDB, Redis, Supabase</dd>
+      <dt>Cloud &amp; DevOps</dt><dd>AWS (S3/EC2), Cloudflare (R2/CDN/DNS), VPS, SSH, Nginx, PM2, CI/CD</dd>
+      <dt>AI</dt><dd>Agentic AI (Claude, MCP), GenAI/LLM integration, AI-assisted workflows</dd>
+      <dt>CMS &amp; Growth</dt><dd>Storyblok, Technical SEO, AEO, GEO, Core Web Vitals, Schema.org</dd>
+    </dl>
+
+    <h2>Education &amp; Certifications</h2>
+    <ul>
+      <li>B.Sc, Computer Science</li>
+      <li>Meta — Introduction to Frontend Development · Meta — Programming with JavaScript</li>
+    </ul>
+  </div>
+</body>
+</html>
