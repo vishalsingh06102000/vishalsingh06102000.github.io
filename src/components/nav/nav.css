@@ -1,33 +1,133 @@
-nav {
-    background: rgba(0, 0, 0, 0.3);
-    width: max-content;
-    display: block;
-    padding: 0.7rem 1.7rem;
-    z-index: 2;
-    position: fixed;
-    left: 50%;
-    transform: translateX(-50%);
-    bottom: 2rem;
-    display: flex;
-    gap: 0.8rem;
-    border-radius: 3rem;
-    backdrop-filter: blur(15px);
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: var(--nav-h);
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  transition: background var(--dur-mid) var(--ease-out), border-color var(--dur-mid), height var(--dur-mid);
+  border-bottom: 1px solid transparent;
+}
+.nav--scrolled {
+  background: var(--glass);
+  backdrop-filter: blur(16px) saturate(150%);
+  -webkit-backdrop-filter: blur(16px) saturate(150%);
+  border-bottom: 1px solid var(--border);
 }
 
-nav a {
-    background: transparent;
-    padding: 0.9rem;
-    border-radius: 50%;
-    display: flex;
-    color: var(--color-light);
-    font-size: 1.1rem;
+.nav__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: min(92%, var(--container));
 }
 
-nav a:hover{
-    background-color: rgba(0, 0, 0, 0.2);
+/* Brand */
+.nav__brand { display: flex; align-items: center; gap: 0.6rem; }
+.nav__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  font-size: 0.85rem;
+  color: #fff;
+  background: var(--brand-grad-strong);
+  box-shadow: 0 8px 24px -8px rgba(99, 102, 241, 0.7);
+}
+.nav__brand-text { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.02em; }
+
+/* Links */
+.nav__links { display: flex; align-items: center; gap: 0.4rem; }
+.nav__links a {
+  position: relative;
+  padding: 0.5rem 0.9rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  border-radius: var(--r-full);
+  transition: color var(--dur-fast);
+}
+.nav__links a:hover { color: var(--text); }
+.nav__links a.is-active { color: var(--text); }
+.nav__links a.is-active::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  bottom: 2px;
+  transform: translateX(-50%);
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 10px 1px var(--accent);
 }
 
-nav a.active {
-    background-color: var(--color-primary);
-    color: var(--color-bg);
+/* Actions */
+.nav__actions { display: flex; align-items: center; gap: 0.6rem; }
+.nav__theme {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  font-size: 1.1rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  transition: transform var(--dur-fast), color var(--dur-fast), border-color var(--dur-fast);
+}
+.nav__theme:hover { transform: rotate(18deg); color: var(--accent); border-color: var(--accent); }
+.nav__cta { padding: 0.6rem 1.2rem; font-size: 0.9rem; }
+
+/* Burger + drawer */
+.nav__burger {
+  display: none;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  font-size: 1.4rem;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.nav__drawer {
+  position: fixed;
+  top: var(--nav-h);
+  left: 0;
+  width: 100%;
+  height: calc(100vh - var(--nav-h));
+  background: var(--glass);
+  backdrop-filter: blur(20px) saturate(150%);
+  -webkit-backdrop-filter: blur(20px) saturate(150%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity var(--dur-mid), transform var(--dur-mid);
+}
+.nav__drawer.is-open { opacity: 1; pointer-events: auto; transform: none; }
+.nav__drawer a {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+.nav__drawer a.is-active { color: var(--text); }
+.nav__drawer .btn { margin-top: 1rem; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  .nav__links, .nav__cta { display: none; }
+  .nav__burger { display: grid; }
 }

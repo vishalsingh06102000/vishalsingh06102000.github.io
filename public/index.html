@@ -1,15 +1,36 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <link rel="icon" href="%PUBLIC_URL%/favicon.ico" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content="Web site created using create-react-app"/>
+    <meta name="theme-color" content="#070a12" />
+    <meta name="description" content="Vishal Singh — Full Stack Developer shipping complete products with Next.js, React, SvelteKit, Node.js, PostgreSQL, Redis, AWS, Cloudflare, and GenAI. SEO / AEO / GEO engineering." />
+    <meta name="author" content="Vishal Singh" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Vishal Singh — Full Stack Developer" />
+    <meta property="og:description" content="Complete products from pixel to production — Next.js, SvelteKit, Node.js, PostgreSQL, AWS, Cloudflare & GenAI." />
+
     <link rel="apple-touch-icon" href="%PUBLIC_URL%/logo192.png" />
     <link rel="manifest" href="%PUBLIC_URL%/manifest.json" />
-    <title>Vishal Singh</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <title>Vishal Singh — Full Stack Developer</title>
+    <script>
+      // Apply saved theme before paint to avoid flash
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t) document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
+    <noscript>You need to enable JavaScript to run this app.</noscript>
     <div id="root"></div>
   </body>
 </html>

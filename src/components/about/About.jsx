@@ -1,109 +1,135 @@
 import React from 'react';
 import './about.css';
-import { FaAward } from 'react-icons/fa';
-import { FiUsers } from 'react-icons/fi';
-import { VscFolderLibrary } from 'react-icons/vsc';
-import { TbCertificate } from "react-icons/tb";
+import useCountUp from '../../hooks/useCountUp';
+import { FiArrowUpRight, FiAward } from 'react-icons/fi';
+
+const TECH = [
+  'Next.js', 'React.js', 'SvelteKit', 'TypeScript', 'Node.js', 'Fastify',
+  'Express.js', 'PostgreSQL', 'Prisma', 'Redis', 'Supabase', 'MongoDB',
+  'AWS', 'Cloudflare', 'Storyblok', 'GenAI', 'SEO / AEO / GEO',
+];
+
+const EXPERIENCE = [
+  {
+    date: 'May 2026 — Present',
+    company: 'CometChat',
+    role: 'Full Stack Developer',
+    note: 'SvelteKit web platform, Agentic AI skills & SEO/AEO/GEO engineering',
+    current: true,
+  },
+  {
+    date: 'Jan 2026 — Apr 2026',
+    company: 'Sofueled Media Pvt Ltd',
+    role: 'Full Stack Developer',
+    note: 'Built Startup Goa & RentGoa end-to-end — Next.js, Fastify, PostgreSQL, Redis',
+    current: false,
+  },
+  {
+    date: 'Nov 2025 — Jan 2026',
+    company: 'Softwiz Infotech Pvt Ltd',
+    role: 'React.js Developer',
+    note: 'Elev8 Performance coaching platform — handled completely',
+    current: false,
+  },
+  {
+    date: 'Apr 2023 — Nov 2025',
+    company: 'Techgeering Solutions Pvt Ltd',
+    role: 'React.js Developer',
+    note: 'React, Redux & MERN product development',
+    current: false,
+  },
+];
+
+const CERTS = [
+  'Meta — Introduction to Frontend Development',
+  'Meta — Programming with JavaScript',
+];
+
+const Stat = ({ target, suffix, label }) => {
+  const [ref, value] = useCountUp(target);
+  return (
+    <div className="about__stat" ref={ref}>
+      <strong>{value}{suffix}</strong>
+      <span>{label}</span>
+    </div>
+  );
+};
 
 const About = () => {
   return (
-    <section id='about'>
-      <h5>Get To Know</h5>
-      <h2>About Me</h2>
-      <div className="container about__container">
+    <section id="about">
+      <div className="container">
+        <div className="section__head reveal">
+          <span className="section__eyebrow">Get to know</span>
+          <h2 className="section__title">About <span className="gradient-text">Me</span></h2>
+        </div>
 
-        <div className="about__content">
-          <div className="about__cards">
-            {/* Personal Projects Card */}
-            <article className='about__card'>
-              <div className="about__card-header">
-                <FaAward className='about__icon' />
-                <h5>Personal Projects</h5>
-              </div>
-              <div className="about__card-content">
-                <ul>
-                  <li>Employee Management System</li>
-                  <li>Animated Education Website</li>
-                  <li>MERN Connectify Social Media App</li>
-                  <li>MERN Task Manager App</li>
-                  <li>Chat App</li>
-                  <li>Netflix Clone</li>
-                  <li>Ecommerce Website</li>
-                  <li>Restaurant Website</li>
-                  <li>My Portfolio</li>
-                </ul>
-              </div>
-            </article>
+        <div className="about__grid">
+          {/* Bio */}
+          <div className="about__bio reveal">
+            <p>
+              I'm a <strong>Full Stack Developer</strong> with 3+ years of experience
+              shipping complete products — from pixel to production. I build frontends
+              with <strong>Next.js, React and SvelteKit</strong>, power them with{' '}
+              <strong>Node.js, Fastify and Express</strong> APIs over{' '}
+              <strong>PostgreSQL, Prisma, Redis and MongoDB</strong>, and run them on{' '}
+              <strong>AWS, Cloudflare and self-managed VPS</strong> infrastructure.
+            </p>
+            <p>
+              Lately I work at the edge of <strong>Agentic AI and GenAI</strong> —
+              building AI-powered skills and workflows — and engineer for the new
+              search era with <strong>SEO, AEO and GEO</strong>. I've handled entire
+              platforms solo: architecture, data models, payments, background workers,
+              media pipelines, and deployment. <strong>Let's build something amazing.</strong>
+            </p>
 
-            {/* Experience Card */}
-            <article className='about__card'>
-              <div className="about__card-header">
-                <FiUsers className='about__icon' />
-                <h5>Experience</h5>
-              </div>
-              <div className="about__card-content">
-                <div className="experience__item">
-                  <span className="experience__date">Nov 2025 - Present</span>
-                  <span className="experience__company">Softwiz Infotech Pvt Ltd</span>
-                  <span className="experience__role">ReactJs Developer</span>
-                </div>
-                <div className="experience__item">
-                  <span className="experience__date">April 2023 - Nov 2025</span>
-                  <span className="experience__company">Techgeering Solutions Pvt Ltd</span>
-                  <span className="experience__role">ReactJs Developer</span>
-                </div>
-              </div>
-            </article>
+            <div className="about__tech">
+              {TECH.map((t) => (
+                <span key={t} className="chip">{t}</span>
+              ))}
+            </div>
 
-            {/* Certifications Card */}
-            <article className='about__card'>
-              <div className="about__card-header">
-                <TbCertificate className='about__icon' />
-                <h5>Certifications</h5>
-              </div>
-              <div className="about__card-content">
-                <ul>
-                  <li>Meta - Introduction to Frontend Development</li>
-                  <li>Meta - Programming with JavaScript</li>
-                </ul>
-              </div>
-            </article>
+            <div className="about__stats">
+              <Stat target={3} suffix="+" label="Years Experience" />
+              <Stat target={20} suffix="+" label="Projects Shipped" />
+              <Stat target={4} suffix="" label="Companies" />
+            </div>
 
-            {/* Technologies Card */}
-            <article className='about__card'>
-              <div className="about__card-header">
-                <VscFolderLibrary className='about__icon' />
-                <h5>Technologies</h5>
-              </div>
-              <div className="about__card-content">
-                <div className="tech__tags">
-                  <span className="tech__tag">HTML5</span>
-                  <span className="tech__tag">CSS3</span>
-                  <span className="tech__tag">JavaScript</span>
-                  <span className="tech__tag">React.js</span>
-                  <span className="tech__tag">Redux</span>
-                  <span className="tech__tag">TypeScript</span>
-                </div>
-              </div>
-            </article>
+            <a href="#contact" className="btn btn--primary about__cta">
+              Let's Talk <FiArrowUpRight />
+            </a>
           </div>
 
-          <div className="about__bio">
-            <p>
-              Hi there! I'm a <strong>Computer Science graduate</strong> passionate about web development and problem-solving. 
-              I specialize in creating <strong>dynamic and user-friendly web applications</strong> using modern technologies 
-              like React.js, Redux, TypeScript, and CSS frameworks.
-            </p>
-            <p>
-              I'm dedicated to learning new technologies and delivering high-quality work. 
-              Excited to collaborate and take on challenging projects—<strong>let's build something amazing together!</strong>
-            </p>
-            <a href="#contact" className='btn btn-primary'>Let's Talk</a>
+          {/* Experience + certs */}
+          <div className="about__side">
+            <div className="about__panel glass reveal" style={{ '--reveal-delay': '0.1s' }}>
+              <h3 className="about__panel-title">Experience</h3>
+              <ol className="about__timeline">
+                {EXPERIENCE.map((e) => (
+                  <li key={e.company} className="about__tl-item">
+                    <span className={`about__tl-dot ${e.current ? 'is-current' : ''}`} />
+                    <span className="about__tl-date">{e.date}</span>
+                    <h4 className="about__tl-company">{e.company}</h4>
+                    <span className="about__tl-role">{e.role}</span>
+                    <p className="about__tl-note">{e.note}</p>
+                  </li>
+                ))}
+              </ol>
+            </div>
+
+            <div className="about__panel glass reveal" style={{ '--reveal-delay': '0.2s' }}>
+              <h3 className="about__panel-title">Certifications</h3>
+              <ul className="about__certs">
+                {CERTS.map((c) => (
+                  <li key={c}><FiAward /> {c}</li>
+                ))}
+              </ul>
+            </div>
           </div>
         </div>
       </div>
-    </section >
-  )
-}
+    </section>
+  );
+};
 
-export default About
+export default About;

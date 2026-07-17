@@ -1,39 +1,68 @@
 import React from 'react';
 import './experience.css';
-import {BsPatchCheckFill} from 'react-icons/bs';
-import { core_skills, framework_skills, styling_skills, tools_skills } from './skills';
+import {
+  frontend_skills,
+  backend_skills,
+  database_skills,
+  cloud_skills,
+  ai_skills,
+  growth_skills,
+} from './skills';
+import { FiMonitor, FiServer, FiDatabase, FiCloud, FiCpu, FiTrendingUp } from 'react-icons/fi';
 
-const SkillCategory = ({ title, skills }) => (
-  <div className="experience__category">
-    <h3>{title}</h3>
-    <div className="experience__content">
-      {skills.map((skill) => (
-        <article key={skill.id} className='experience__details'>
-          <BsPatchCheckFill className='experience__details-icon'/>
-          <div>
-            <h4>{skill.skillName}</h4>
-            <small className='text-light'>{skill.level}</small>
+const LEVEL_PCT = { Experienced: 92, Intermediate: 70, Beginner: 45 };
+
+const GROUPS = [
+  { title: 'Frontend', icon: <FiMonitor />, skills: frontend_skills },
+  { title: 'Backend', icon: <FiServer />, skills: backend_skills },
+  { title: 'Databases & ORM', icon: <FiDatabase />, skills: database_skills },
+  { title: 'Cloud & DevOps', icon: <FiCloud />, skills: cloud_skills },
+  { title: 'AI Engineering', icon: <FiCpu />, skills: ai_skills },
+  { title: 'CMS, SEO & Growth', icon: <FiTrendingUp />, skills: growth_skills },
+];
+
+const SkillGroup = ({ title, icon, skills, delay }) => (
+  <article className="skills__card glass reveal" style={{ '--reveal-delay': delay }}>
+    <header className="skills__card-head">
+      <span className="skills__icon">{icon}</span>
+      <h3>{title}</h3>
+    </header>
+    <ul className="skills__list">
+      {skills.map((s) => (
+        <li key={s.id} className="skills__item">
+          <div className="skills__item-top">
+            <span className="skills__name">{s.skillName}</span>
+            <span className="skills__level">{s.level}</span>
           </div>
-        </article>
+          <div className="skills__bar">
+            <span style={{ width: `${LEVEL_PCT[s.level] || 60}%` }} />
+          </div>
+        </li>
       ))}
-    </div>
-  </div>
+    </ul>
+  </article>
 );
 
 const Experience = () => {
   return (
-    <section id='experience'>
-      <h5>What Skills I Have?</h5>
-      <h2>My Skills</h2>
+    <section id="skills">
+      <div className="container">
+        <div className="section__head reveal">
+          <span className="section__eyebrow">What I work with</span>
+          <h2 className="section__title">Full Stack <span className="gradient-text">Arsenal</span></h2>
+          <p className="section__lead">
+            Frontend to infrastructure — frameworks, databases, cloud, and AI tooling I ship production systems with.
+          </p>
+        </div>
 
-      <div className="container experience__container">
-        <SkillCategory title="Core Technologies" skills={core_skills} />
-        <SkillCategory title="Frameworks & Libraries" skills={framework_skills} />
-        <SkillCategory title="Styling & UI" skills={styling_skills} />
-        <SkillCategory title="Tools & Testing" skills={tools_skills} />
+        <div className="skills__grid">
+          {GROUPS.map((g, i) => (
+            <SkillGroup key={g.title} {...g} delay={`${(i % 3) * 0.08}s`} />
+          ))}
+        </div>
       </div>
     </section>
-  )
-}
+  );
+};
 
-export default Experience
+export default Experience;

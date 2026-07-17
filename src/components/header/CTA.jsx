@@ -1,12 +1,25 @@
 import React from 'react';
+import { FiDownload, FiArrowUpRight } from 'react-icons/fi';
+import Magnetic from '../ui/Magnetic';
 
-const CTA = () => {
-  return (
-    <div className='cta'>
-      <a href="https://drive.google.com/file/d/1RiXsckeGDpY4qx4_ZDiie2ztXr8_Kg7u/view?usp=sharing" download className='btn'>Download CV</a>
-      <a href="#contact" className='btn btn-primary'>Let's Talk</a>
-    </div>
-  )
-}
+const CTA = () => (
+  <div className="cta">
+    <Magnetic>
+      <a
+        href={`${process.env.PUBLIC_URL}/resume.html`}
+        target="_blank"
+        rel="noreferrer"
+        className="btn"
+      >
+        <FiDownload /> View Resume
+      </a>
+    </Magnetic>
+    <Magnetic>
+      <a href="#portfolio" className="btn btn--primary">
+        View My Work <FiArrowUpRight />
+      </a>
+    </Magnetic>
+  </div>
+);
 
-export default CTA
+export default CTA;
